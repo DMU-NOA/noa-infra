@@ -22,10 +22,11 @@ resource "aws_iam_role_policy_attachment" "ssm" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
-resource "aws_iam_role_policy_attachment" "ecr_read" {
-  role       = aws_iam_role.ec2_ssm.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
-}
+# ECR 사용 안 함으로 주석 처리 (ECR 이미지 pull 권한)
+# resource "aws_iam_role_policy_attachment" "ecr_read" {
+#   role       = aws_iam_role.ec2_ssm.name
+#   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+# }
 
 # -- 데이터 버킷 읽기 권한 (초기 데이터 .sql 다운로드용)
 resource "aws_iam_role_policy" "data_bucket_read" {

@@ -44,13 +44,13 @@ module "backend" {
 #   private_subnet_ids    = module.vpc.private_subnet_ids
 # }
 
-# ECR 모듈 - 백엔드 컨테이너 이미지 저장소
-module "ecr" {
-  source = "./modules/ecr"
-
-  app = var.app
-  env = var.env
-}
+# ECR 모듈 - 백엔드 컨테이너 이미지 저장소 (사용 안 함으로 주석 처리)
+# module "ecr" {
+#   source = "./modules/ecr"
+#
+#   app = var.app
+#   env = var.env
+# }
 
 # S3 모듈 - 프론트엔드 정적 파일 버킷
 module "s3" {
@@ -58,31 +58,6 @@ module "s3" {
   frontend_bucket_name = var.frontend_bucket_name
 }
 
-module "monitoring" {
-  source = "./modules/monitoring"
-
-  app            = "noa"
-  env            = "dev"
-  alert_email    = "dummy@example.com"
-  rds_identifier = "dummy-db"
-
-  instance_ids = {
-    frontend = "i-00000000000000001"
-    app      = "i-00000000000000002"
-    ai       = "i-00000000000000003"
-  }
-
-  ec2_role_names = {
-    frontend = "dummy-frontend-role"
-    app      = "dummy-app-role"
-    ai       = "dummy-ai-role"
-  }
-
-  gc_prom_url  = var.gc_prom_url
-  gc_prom_user = var.gc_prom_user
-  gc_loki_url  = var.gc_loki_url
-  gc_loki_user = var.gc_loki_user
-  app_log_dir  = "/var/log/noa"
 # CloudFront 모듈 - S3를 오리진으로 하는 CDN 배포
 # 커스텀 도메인 미지정 시 CloudFront 기본 도메인(*.cloudfront.net) 사용
 module "cloudfront" {

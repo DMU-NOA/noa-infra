@@ -75,35 +75,6 @@ variable "frontend_bucket_name" {
   type = string
 }
 
-#IAM Role 이름
-variable "ec2_role_names" {
-  type = map(string)
-}
-
-variable "gc_prom_url"  { type = string }
-variable "gc_prom_user" { type = string }
-variable "gc_loki_url"  { type = string }
-variable "gc_loki_user" { type = string }
-
-# SSM 파라미터 이름
-variable "gc_token_param_name" {
-  type    = string
-  default = "/monitoring/grafana-cloud-token"
-}
-
-variable "app_metrics_port" {
-  type    = number
-  default = 8080
-}
-
-variable "app_metrics_path" {
-  type    = string
-  default = "/metrics"
-}
-
-variable "app_log_dir" {
-  type    = string
-  default = "/var/log/app"
 # variable "postgres_password" {
 #   type        = string
 #   description = "RDS PostgreSQL 비밀번호"
@@ -140,3 +111,40 @@ variable "vpc_cidr" {
   type        = string
   description = "VPC CIDR 블록"
 }
+
+# ------------------------------------------------------------------
+# [다현 작업] Monitoring (Grafana Cloud / Alloy) 변수
+# PR #1(3db2ffd)에서 추가됨. 현재 루트에서 monitoring 모듈을 호출하지
+# 않으므로 주석 처리. 사용 시 main.tf의 module "monitoring" 블록과 함께 복구.
+# ------------------------------------------------------------------
+
+# #IAM Role 이름
+# variable "ec2_role_names" {
+#   type = map(string)
+# }
+
+# variable "gc_prom_url"  { type = string }
+# variable "gc_prom_user" { type = string }
+# variable "gc_loki_url"  { type = string }
+# variable "gc_loki_user" { type = string }
+
+# # SSM 파라미터 이름
+# variable "gc_token_param_name" {
+#   type    = string
+#   default = "/monitoring/grafana-cloud-token"
+# }
+
+# variable "app_metrics_port" {
+#   type    = number
+#   default = 8080
+# }
+
+# variable "app_metrics_path" {
+#   type    = string
+#   default = "/metrics"
+# }
+
+# variable "app_log_dir" {
+#   type    = string
+#   default = "/var/log/app"
+# }

@@ -23,10 +23,11 @@ output "data_bucket_id" {
   value       = aws_s3_bucket.data.id
 }
 
-output "ecr_repository_url" {
-  description = "백엔드 ECR 리포지토리 URL (이미지 push/pull 주소)"
-  value       = module.ecr.repository_url
-}
+# ECR 사용 안 함으로 주석 처리
+# output "ecr_repository_url" {
+#   description = "백엔드 ECR 리포지토리 URL (이미지 push/pull 주소)"
+#   value       = module.ecr.repository_url
+# }
 
 output "frontend_bucket_arn" {
   description = "프론트엔드 정적 파일 S3 버킷 ARN"
@@ -53,11 +54,6 @@ output "public_subnet_ids" {
 #   description = "RDS 엔드포인트 주소 (백엔드 .env의 DB_HOST에 사용)"
 #   value       = module.database.host
 # }
-
-output "sandbox_instance_id" {
-  description = "DevOps 테스트용 EC2 인스턴스 ID (aws ssm start-session --target 에 사용)"
-  value       = aws_instance.sandbox.id
-}
 
 output "vpc_id" {
   description = "VPC ID"
